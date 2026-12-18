@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sign in to iTeam for Windows</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: "Segoe UI", system-ui, sans-serif;
+         background: radial-gradient(circle at 15% 15%, #c9c9ff 0, transparent 45%), radial-gradient(circle at 85% 25%, #bde9f5 0, transparent 45%), #f1f2fb; color: #14142b; }
+  .card { background: rgba(255,255,255,.7); border: 1px solid #fff; border-radius: 24px; padding: 32px 36px; width: 360px; text-align: center; }
+  .logo { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 14px; display: grid; place-items: center;
+          background: linear-gradient(135deg, #5b5bf7, #00b4d8); color: #fff; font: 900 28px "Segoe UI", sans-serif; }
+  p { color: #5c5c7a; font-size: 14px; line-height: 1.5; }
+  #btn { display: flex; justify-content: center; margin: 18px 0 6px; }
+  .err { color: #c62828; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">iT</div>
+  <h2>Sign in to iTeam</h2>
+  <p id="msg">Use the Google account you use in iTeam on your Android phone.</p>
+  <div id="btn"></div>
+</div>
+<script>
+  // The iTeam app on this PC opened this page with a one-time local port and a check value.
+  // Google's sign-in token goes back only to this PC (127.0.0.1), never to any other site.
+  const q = new URLSearchParams(location.search);
+  const port = q.get("port") || "", state = q.get("state") || "";
+  const msg = document.getElementById("msg");
+  if (!/^\d{2,5}$/.test(port) || !/^[a-f0-9]{32}$/.test(state)) {
+    msg.textContent = "Open this page from the iTeam app on your PC (Continue with Google).";
+    msg.className = "err";
+  } else {
+    window.onload = () => {
+      google.accounts.id.initialize({
+        client_id: "603856666333-7inq30o6ldtb0ajp0mvuul53ifel8f3i.apps.googleusercontent.com",
+        callback: (r) => {
+          msg.textContent = "Signed in. Going back to iTeam…";
+          location.href = "http://127.0.0.1:" + port + "/done?state=" + state + "&t=" + encodeURIComponent(r.credential);
+        },
+      });
+      google.accounts.id.renderButton(document.getElementById("btn"), { theme: "filled_blue", size: "large", shape: "pill", text: "continue_with" });
+    };
+  }
+</script>
+</body>
+</html>
