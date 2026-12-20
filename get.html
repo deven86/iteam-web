@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Get iTeam — iPhone, iPad & Android</title>
-<meta name="description" content="Install iTeam on iPhone, iPad or Android. Private, end-to-end encrypted chat, tasks and business tools — and everyone can chat together.">
+<title>Get iTeam — iPhone, iPad, Android & Windows PC</title>
+<meta name="description" content="Install iTeam on iPhone, iPad, Android or a Windows PC. Private, end-to-end encrypted chat, tasks and business tools — and everyone can chat together.">
 <meta property="og:title" content="Get iTeam — one link for iPhone and Android">
 <meta property="og:description" content="Private chat, tasks and business tools. iPhone, iPad and Android chat together.">
 <meta property="og:image" content="https://deven86.github.io/iteam-web/icon.png">
@@ -73,6 +73,7 @@
   <div class="tabs" role="tablist">
     <button id="t-ios" onclick="show('ios')">🍎 iPhone / iPad</button>
     <button id="t-and" onclick="show('and')">🤖 Android</button>
+    <button id="t-win" onclick="show('win')">💻 Windows PC</button>
   </div>
 
   <!-- ───────── iPhone / iPad ───────── -->
@@ -134,6 +135,32 @@
     </div>
   </section>
 
+  <!-- ───────── Windows PC ───────── -->
+  <section class="panel" id="p-win">
+    <div class="card">
+      <span class="pill">Beta · free</span>
+      <h2>Install iTeam on a Windows PC</h2>
+      <p class="sub">Work on a big screen with the same chats, tasks and modules as your phone. For Windows 10 and 11. The file is about 130 MB.</p>
+      <a class="btn" href="https://github.com/deven86/iTeam/releases/download/windows-latest/iTeam-Windows.exe"><svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>Download iTeam for Windows</a>
+      <ol class="steps">
+        <li>Click the button on your PC — you always get the newest version.</li>
+        <li>Open the downloaded file (<b>iTeam-Windows.exe</b>) and follow the installer.</li>
+        <li>If Windows says <i>"Windows protected your PC"</i> → click <kbd>More info</kbd> → <kbd>Run anyway</kbd>. Windows shows this for new apps from outside the Microsoft Store.</li>
+        <li>Open <b>iTeam</b> from the Start menu.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Sign in</h2>
+      <ol class="steps">
+        <li><b>Android account:</b> click <kbd>Continue with Google</kbd> and pick the Google account you use in iTeam on your phone.</li>
+        <li><b>iPhone account:</b> click <kbd>Link with my iPhone</kbd>. On the iPhone open iTeam <b>Settings → Link a computer or phone</b> and scan the code on the PC.</li>
+        <li>If iTeam asks for your <b>Recovery PIN</b>, enter the one you set on your phone. It brings your security key to the PC, so your chats open there.</li>
+      </ol>
+      <div class="tip"><b>Updating?</b> Download again from this page and run the installer. Your data on the PC stays.</div>
+    </div>
+  </section>
+
   <footer>
     Private by design · <a href="privacy.html">Privacy policy</a> · <a href="./">iTeam home</a><br>
     Questions? Use <b>Help & grievances</b> in the app's Settings.
@@ -141,7 +168,7 @@
 </div>
 <script>
   function show(p) {
-    for (const k of ['ios','and']) {
+    for (const k of ['ios','and','win']) {
       document.getElementById('p-'+k).classList.toggle('on', k===p);
       document.getElementById('t-'+k).classList.toggle('on', k===p);
     }
@@ -149,7 +176,8 @@
   }
   const h = location.hash.slice(1);
   const android = /android/i.test(navigator.userAgent);
-  show(h==='and'||h==='ios' ? h : (android ? 'and' : 'ios'));
+  const windows = /Windows NT/.test(navigator.userAgent);
+  show(h==='and'||h==='ios'||h==='win' ? h : (android ? 'and' : windows ? 'win' : 'ios'));
 </script>
 </body>
 </html>

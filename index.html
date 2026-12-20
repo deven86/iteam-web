@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iTeam Chat — free app for your team, business and family</title>
-<meta name="description" content="Private chat, tasks, attendance, stock, finance, Law Pro, CRM, care and family safety in one free app. iPhone, iPad and Android.">
+<meta name="description" content="Private chat, tasks, attendance, stock, finance, Law Pro, CRM, care and family safety in one free app. iPhone, iPad, Android and Windows PC.">
 <meta property="og:title" content="iTeam Chat — free app for your team, business and family">
-<meta property="og:description" content="Private chat, tasks, attendance, stock, finance and more. Free to use on iPhone, iPad and Android.">
+<meta property="og:description" content="Private chat, tasks, attendance, stock, finance and more. Free to use on iPhone, iPad, Android and Windows PC.">
 <meta property="og:image" content="https://iteamchat.in/img/wonder-10-taj.jpg">
 <meta name="theme-color" content="#1d1a3a">
 <link rel="icon" href="icon.png">
@@ -35,7 +35,7 @@
   .scene-name{position:fixed;left:16px;bottom:14px;z-index:5;font:600 13px/1 var(--body);color:#fff;background:rgba(20,16,44,.55);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 13px;border-radius:999px;pointer-events:none}
 
-  /* ── Top bar with the two download buttons ── */
+  /* ── Top bar with the download buttons ── */
   .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
     border-bottom:1px solid var(--line)}
   .top .in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
@@ -52,6 +52,7 @@
   .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
   .btn small{display:block;font-weight:500;font-size:11px;opacity:.8}
   .btn.droid{background:var(--leaf)}
+  .btn.win{background:var(--violet)}
   .btn.big{font-size:17px;padding:14px 20px;border-radius:16px}
   .btn.big svg{width:24px;height:24px}
 
@@ -132,7 +133,7 @@
   .steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;font:800 20px/1 var(--display);margin-bottom:14px}
   .steps b{font:700 20px/1.2 var(--display)}
   .steps p{color:var(--soft);margin-top:6px;font-size:16px}
-  .install{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  .install{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
   .install > div{border:1px solid var(--line);border-radius:24px;padding:24px;background:#fff}
   .install h3{font-size:22px;margin-bottom:12px}
   .install ol{padding-left:22px;display:grid;gap:7px;font-size:16px}
@@ -155,6 +156,7 @@
 
   @media (max-width:980px){
     .nav{display:none}
+    .top .btn.win{display:none}   /* a PC download is no use on a phone: it stays in the page below */
     .hero{grid-template-columns:1fr;min-height:auto;padding-top:28px}
     .phones{height:520px}
     .who{grid-template-columns:1fr 1fr}
@@ -222,6 +224,9 @@
       <a class="btn droid android-link" href="https://iteamchat.in/iTeam-Android.apk">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1c.1-.2 0-.4-.2-.5-.2-.1-.4 0-.5.2l-1.8 3.1C15.5 8.5 13.8 8.1 12 8.1s-3.5.4-4.9 1.1L5.3 6.1c-.1-.2-.3-.3-.5-.2-.2.1-.3.3-.2.5l1.8 3.1C3.4 11 1.6 13.8 1.5 17h21c-.1-3.2-1.9-6-4.9-7.5zM7 14.4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm10 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg>
         <span><small>Beta · free</small>Android</span></a>
+      <a class="btn win windows-link" href="https://github.com/deven86/iTeam/releases/download/windows-latest/iTeam-Windows.exe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.3l7.6-1.05v7.25H3V5.3zm8.6-1.2L21 2.8v8.7h-9.4V4.1zM3 12.5h7.6v7.25L3 18.7v-6.2zm8.6 0H21v8.7l-9.4-1.3v-7.4z"/></svg>
+        <span><small>Beta · free</small>Windows PC</span></a>
     </div>
   </div>
 </header>
@@ -230,7 +235,7 @@
   <section class="hero" aria-labelledby="h1">
     <div class="card">
       <h1 id="h1">Your team, your business and your family in one free app.</h1>
-      <p class="lead">Chat privately, hand out tasks, mark attendance, keep stock and money in order, look after family. On iPhone, iPad and Android.</p>
+      <p class="lead">Chat privately, hand out tasks, mark attendance, keep stock and money in order, look after family. On iPhone, iPad, Android and Windows PC.</p>
       <div class="free" role="note">
         <strong>Free</strong>
         <span>No card, no ads. Chat, tasks, attendance, finance and care are free for life. Business modules are free for your first year.</span>
@@ -242,6 +247,9 @@
         <a class="btn big droid android-link" href="https://iteamchat.in/iTeam-Android.apk">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1c.1-.2 0-.4-.2-.5-.2-.1-.4 0-.5.2l-1.8 3.1C15.5 8.5 13.8 8.1 12 8.1s-3.5.4-4.9 1.1L5.3 6.1c-.1-.2-.3-.3-.5-.2-.2.1-.3.3-.2.5l1.8 3.1C3.4 11 1.6 13.8 1.5 17h21c-.1-3.2-1.9-6-4.9-7.5zM7 14.4c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm10 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg>
           <span><small>Free beta for</small>Android</span></a>
+        <a class="btn big win windows-link" href="https://github.com/deven86/iTeam/releases/download/windows-latest/iTeam-Windows.exe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.3l7.6-1.05v7.25H3V5.3zm8.6-1.2L21 2.8v8.7h-9.4V4.1zM3 12.5h7.6v7.25L3 18.7v-6.2zm8.6 0H21v8.7l-9.4-1.3v-7.4z"/></svg>
+          <span><small>Free beta for</small>Windows PC</span></a>
       </div>
       <p class="now" id="now">Behind this page: the Wonders of the World theme, changing from dawn to night as you scroll.</p>
     </div>
@@ -472,8 +480,8 @@
     <div class="panel">
       <h2 id="h-start">Start in three steps</h2>
       <ol class="steps">
-        <li><b>Get the app</b><p>Use the buttons at the top. It's free on iPhone, iPad and Android.</p></li>
-        <li><b>Sign in</b><p>iPhone and iPad: Sign in with Apple. Android: Continue with Google. No phone number needed.</p></li>
+        <li><b>Get the app</b><p>Use the buttons at the top. It's free on iPhone, iPad, Android and Windows PC.</p></li>
+        <li><b>Sign in</b><p>iPhone and iPad: Sign in with Apple. Android: Continue with Google. Windows PC: sign in with Google, or link it to your iPhone. No phone number needed.</p></li>
         <li><b>Add your people</b><p>Start a chat or group with your team or family, then add the modules you need.</p></li>
       </ol>
 
@@ -499,6 +507,17 @@
           <p class="hint">Opened this page inside Instagram or Facebook? If the download doesn't start, tap <b>⋮</b> at the top and choose <b>Open in Chrome</b>. Updates arrive inside the app.</p>
           <a class="btn droid android-link" href="https://iteamchat.in/iTeam-Android.apk"><span>Download for Android</span></a>
         </div>
+        <div id="winBox">
+          <h3>Windows PC (free beta)</h3>
+          <ol>
+            <li>On your PC, click <b>Download for Windows</b>.</li>
+            <li>Open the file <b>iTeam-Windows.exe</b> and follow the installer.</li>
+            <li>If Windows says <b>“Windows protected your PC”</b>, click <b>More info → Run anyway</b>.</li>
+            <li>Open iTeam. With an Android account, choose <b>Continue with Google</b>. With an iPhone account, choose <b>Link with my iPhone</b> and scan the code from iTeam <b>Settings → Link a computer or phone</b>.</li>
+          </ol>
+          <p class="hint">For Windows 10 and 11. The file is about 130 MB. Your chats, tasks and modules are the same ones as on your phone.</p>
+          <a class="btn win windows-link" href="https://github.com/deven86/iTeam/releases/download/windows-latest/iTeam-Windows.exe"><span>Download for Windows</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -513,6 +532,8 @@
           <p>Only the people in the chat. Messages are locked on your phone before they leave, and the key never leaves your phones. We can't read them.</p></details>
         <details><summary>Can iPhone and Android users chat together?</summary>
           <p>Yes. Chats, groups, tasks and modules work across iPhone, iPad and Android.</p></details>
+        <details><summary>Can I use iTeam on my computer?</summary>
+          <p>Yes, on a Windows PC. Download it from this page, then sign in with Google or link the PC to your iPhone. It shows the same chats, tasks and modules as your phone.</p></details>
         <details><summary>Do I need to give my phone number?</summary>
           <p>No. You sign in with Apple on iPhone and with Google on Android.</p></details>
         <details><summary>What happens if I lose my phone?</summary>
@@ -543,15 +564,18 @@ const LINKS = {
   playLive: false,                                            // true once Google Play approves
   play: "https://play.google.com/store/apps/details?id=com.jondhale.iteam",
   apk: "https://iteamchat.in/iTeam-Android.apk",
+  windows: "https://github.com/deven86/iTeam/releases/download/windows-latest/iTeam-Windows.exe",   // always the newest PC build
 };
 document.querySelectorAll(".ios-link").forEach(a => a.href = LINKS.appStore);
 document.querySelectorAll(".android-link").forEach(a => a.href = LINKS.playLive ? LINKS.play : LINKS.apk);
+document.querySelectorAll(".windows-link").forEach(a => a.href = LINKS.windows);
 
-// Put the visitor's own phone first.
+// Put the visitor's own phone, or PC, first.
 const ua = navigator.userAgent;
 const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/.test(ua);
 if (isAndroid) { document.querySelectorAll(".dl").forEach(d => d.prepend(d.querySelector(".android-link"))); document.querySelector(".install").prepend(document.getElementById("andBox")); }
+if (/Windows NT/.test(ua)) { document.querySelectorAll(".dl").forEach(d => d.prepend(d.querySelector(".windows-link"))); document.querySelector(".install").prepend(document.getElementById("winBox")); }
 
 // ── The sky ── Same timetable as the app: each wonder has its hours. The page opens on the wonder for the visitor's time
 // of day, and each section further down moves one wonder on through the day.
