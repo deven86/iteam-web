@@ -1,0 +1,18 @@
+# The Android file on the website and version.json must be the same build. On 29 Dec 2026 only version.json was
+# updated twice: every phone downloaded the old file and was told to update again, for a whole day.
+name: Android file matches version.json
+on:
+  push:
+    paths: ["iTeam-Android.apk", "version.json"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | tail -1)
+          IN_FILE=$("$AAPT" dump badging iTeam-Android.apk | grep -o "versionCode='[0-9]*'" | grep -o "[0-9]*")
+          IN_JSON=$(python3 -c "import json; print(json.load(open('version.json'))['code'])")
+          echo "file $IN_FILE · version.json $IN_JSON"
+          [ "$IN_FILE" = "$IN_JSON" ] || { echo "::error::The Android file is build $IN_FILE but version.json says $IN_JSON. Phones will ask to update for ever. Put both from the same release."; exit 1; }
